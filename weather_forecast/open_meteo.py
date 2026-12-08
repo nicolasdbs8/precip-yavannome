@@ -134,6 +134,22 @@ def parse(payload: dict, spec: ModelSpec) -> Series:
             # Variable non servie : série entièrement nulle et unité « undefined », ignorée.
             if expected and any(v is not None for v in parsed) and units.get(key) not in (None, expected):
                 raise SeriesError(f"{key} : unité {units.get(key)!r}, {expected!r} attendu")
+            # De faibles cumuls négatifs AIFS sont traités comme des artefacts
+            # numériques et non des précipitations physiques.
+            if spec.key in ("aifs_single", "aifs_ens") and variable == "precipitation":
+                negative = [v for v in parsed if v is not None and v < 0]
+                if negative:
+                    if min(negative) < -0.5:
+                        raise SeriesError(
+                            f"{key} : cumul négatif anormal {min(negative):.3f} "
+                            "(seuil de correction : -0.5 mm par pas horaire)"
+                        )
+                    log.warning(
+                        "%s/%s : %d valeur(s) négative(s) (minimum %.3f mm) "
+                        "ramenées à zéro (artefact numérique)",
+                        spec.key, key, len(negative), min(negative),
+                    )
+                    parsed = [max(v, 0.0) if v is not None else None for v in parsed]
             if spec.kind == "ensemble":
                 member = "member00" if key == variable else key[len(variable) + 1:]
                 series.members.setdefault(variable, {})[member] = parsed
