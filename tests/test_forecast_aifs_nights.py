@@ -11,7 +11,7 @@ from forecast_fixtures import FakeHttp, make_result, payload, real_entry, real_r
 from weather_forecast import aggregation as agg
 from weather_forecast.export import build_report, refresh_freshness, validate
 from weather_forecast.nights import night_temperature
-from weather_forecast.open_meteo import fetch, fetch_all, parse
+from weather_forecast.open_meteo import SeriesError, fetch, fetch_all, parse
 from weather_forecast.presentation import provider_age, render
 from weather_forecast.specs import AIFS_SINGLE, AIFS_ENS
 
@@ -52,6 +52,43 @@ class AifsTests(unittest.TestCase):
         self.assertEqual(block['prob_ge_2mm'], .75)
         self.assertEqual(block['prob_ge_5mm'], .25)
         self.assertEqual(block['prob_ge_10mm'], 0)
+
+    def test_small_negative_aifs_precipitation_is_clipped_before_export(self):
+        # AIFS peut renvoyer -0.1 mm par heure : artefact numérique.
+        r = self.result(members=2, value=lambda v, m, i, t:
+                        (-0.1 if m == 0 else 0.2) if v == 'precipitation' else 5)
+        stats = agg.ensemble_period(r, agg.day_period(date(2026, 10, 21)))['precipitation']
+        self.assertEqual(r.series.members['precipitation']['member00'][0], 0.0)
+        self.assertEqual(stats['members_valid'], 2)
+        self.assertEqual(stats['min_mm'], 0.0)
+        self.assertEqual(stats['max_mm'], 4.8)
+        self.assertEqual(stats['prob_ge_2mm'], 0.5)
+        self.assertEqual(validate(build_report({**real_results(), 'aifs_ens': r}, REAL_NOW)), [])
+
+        single = self.result(AIFS_SINGLE, value=lambda v, m, i, t:
+                             -0.1 if v == 'precipitation' else 5)
+        self.assertEqual(agg.deterministic_period(single, agg.day_period(date(2026, 10, 21)))
+                         ['precipitation_mm'], 0.0)
+
+    def test_large_negative_precipitation_is_not_silently_repaired(self):
+        with self.assertRaises(SeriesError):
+            self.result(AIFS_SINGLE, value=lambda v, m, i, t:
+                        -1.0 if v == 'precipitation' else 5)
+
+    def test_large_negative_aifs_member_leaves_other_models_usable(self):
+        capture = real_entry(AIFS_ENS.key)['payload']
+        capture['hourly']['precipitation_member01'][0] = -1.0
+        bad = fetch(AIFS_ENS, FakeHttp({AIFS_ENS.model_id: capture}))
+        self.assertEqual(bad.status, 'ERROR')
+        self.assertIn('cumul négatif anormal', bad.reason)
+        self.assertIsNone(bad.series)
+        models = real_results()
+        control = build_report(models, REAL_NOW)
+        report = build_report({**models, AIFS_ENS.key: bad}, REAL_NOW)
+        self.assertEqual(validate(report), [])
+        for group in ('daily', 'half_days'):
+            self.assertEqual([b['consensus'] for b in report[group]],
+                             [b['consensus'] for b in control[group]])
 
     def test_hourly_precipitation_conserves_six_hour_totals(self):
         # Synthetic disaggregation of 12 mm / 6 h, never six copies of 12 mm.
@@ -147,13 +184,15 @@ class AifsTests(unittest.TestCase):
         p = agg.night_period(date(2026, 10, 21))
         # Different members freeze at different hours: hourly probability averaging
         # would give a lower result than the correct memberwise minimum.
-        r = self.result(members=3, value=lambda v, m, i, t: -2 if t == p.start + timedelta(hours=m) else 5)
+        r = self.result(members=3, value=lambda v, m, i, t:
+                        0 if v == "precipitation" else (-2 if t == p.start + timedelta(hours=m) else 5))
         b = night_temperature(r, p)
         self.assertEqual(b['members_valid'], 3)
         self.assertEqual(b['prob_temperature_below_0c'], 1)
         self.assertEqual(b['min_median_c'], -2)
         self.assertEqual(b['reading'], 'INSUFFICIENT')
-        det = self.result(AIFS_SINGLE, value=lambda v, m, i, t: -3 if t == p.start else 4)
+        det = self.result(AIFS_SINGLE, value=lambda v, m, i, t:
+                          0 if v == "precipitation" else (-3 if t == p.start else 4))
         self.assertEqual(night_temperature(det, p)['temperature_min_c'], -3)
         self.assertTrue(night_temperature(det, p)['below_0c'])
 
@@ -183,7 +222,8 @@ class AifsTests(unittest.TestCase):
             p = agg.night_period(day)
             self.assertEqual(p.hours, duration)
             start = p.start - timedelta(hours=1)
-            r = make_result(AIFS_SINGLE, payload(AIFS_SINGLE, start, 60, value=lambda *args: -1), start)
+            r = make_result(AIFS_SINGLE, payload(AIFS_SINGLE, start, 60,
+                                                  value=lambda v, *_: -1 if v == "temperature_2m" else 0), start)
             b = night_temperature(r, p)
             self.assertEqual(b['samples_expected'], duration + 1)
             self.assertEqual(b['temperature_min_c'], -1)
