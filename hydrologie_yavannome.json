@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T17:06:38+00:00",
+ "generated_at": "2026-12-28T21:09:59+00:00",
  "generator": "soil_hydrology_update.py",
  "parcel": {
   "insee": "39160",
@@ -135,11 +135,11 @@
  "sources": {
   "sim": {
    "status": "FRESH",
-   "source_date": "2026-12-26",
-   "valid_until": "2026-12-27T06:00:00+00:00",
-   "age_hours": 11.1,
+   "source_date": "2026-12-27",
+   "valid_until": "2026-12-28T06:00:00+00:00",
+   "age_hours": 15.2,
    "max_age_hours": 48,
-   "status_reason": "dernière donnée âgée de 11.1 h (≤ 48 h)",
+   "status_reason": "dernière donnée âgée de 15.2 h (≤ 48 h)",
    "messages": [],
    "product": "SIM2 quotidien (SAFRAN-ISBA)",
    "provider": "Météo-France",
@@ -181,43 +181,43 @@
      "overlap_fraction": 1.0,
      "distance_m": 0.0,
      "latest": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "values": {
-       "SWI": 0.878,
-       "SSWI_10J": -1.335,
-       "WG_RACINE": 0.32,
+       "SWI": 0.875,
+       "SSWI_10J": -1.302,
+       "WG_RACINE": 0.319,
        "WGI_RACINE": 0.0,
-       "PRELIQ": 0.9,
+       "PRELIQ": 2.4,
        "PRENEI": 0.0,
-       "PRELIQ+PRENEI": 0.9,
-       "PE": 0.6,
+       "PRELIQ+PRENEI": 2.4,
+       "PE": 2.1,
        "EVAP": 0.3,
        "ETP": 0.3,
        "DRAINC": 0.5,
-       "RUNC": 0.1,
-       "T": 6.3,
-       "TINF_H": 6.2,
-       "TSUP_H": 6.5,
-       "HU": 97.9
+       "RUNC": 0.3,
+       "T": 6.7,
+       "TINF_H": 5.7,
+       "TSUP_H": 8.1,
+       "HU": 94.7
       }
      },
      "derived": {
-      "anchor_date": "2026-12-26",
+      "anchor_date": "2026-12-27",
       "swi": {
-       "latest": 0.878,
-       "latest_date": "2026-12-26",
-       "d7": 0.851,
-       "d7_date": "2026-12-19",
-       "delta_7d": 0.027,
-       "trend": "rising",
+       "latest": 0.875,
+       "latest_date": "2026-12-27",
+       "d7": 0.862,
+       "d7_date": "2026-12-20",
+       "delta_7d": 0.013,
+       "trend": "stable",
        "stable_threshold": 0.02
       },
       "cumuls_mm": {
        "PRELIQ": {
-        "24h": 0.9,
-        "72h": 0.9,
-        "7d": 14.3,
-        "14d": 37.7
+        "24h": 2.4,
+        "72h": 3.3,
+        "7d": 10.5,
+        "14d": 37.8
        },
        "PRENEI": {
         "24h": 0.0,
@@ -226,32 +226,31 @@
         "14d": 0.0
        },
        "PRELIQ+PRENEI": {
-        "24h": 0.9,
-        "72h": 0.9,
-        "7d": 14.3,
-        "14d": 37.7
+        "24h": 2.4,
+        "72h": 3.3,
+        "7d": 10.5,
+        "14d": 37.8
        },
        "EVAP": {
-        "7d": 2.5
+        "7d": 2.6
        },
        "ETP": {
-        "7d": 3.0
+        "7d": 2.5
        },
        "PE": {
-        "7d": 11.8
+        "7d": 7.9
        },
        "DRAINC": {
-        "7d": 3.3
+        "7d": 3.4
        },
        "RUNC": {
-        "7d": 1.9
+        "7d": 1.3
        }
       },
       "missing_days": {}
      },
      "series": {
       "date": [
-       "2026-10-28",
        "2026-10-29",
        "2026-10-30",
        "2026-10-31",
@@ -310,10 +309,10 @@
        "2026-12-23",
        "2026-12-24",
        "2026-12-25",
-       "2026-12-26"
+       "2026-12-26",
+       "2026-12-27"
       ],
       "SWI": [
-       0.265,
        0.262,
        0.26,
        0.259,
@@ -372,10 +371,10 @@
        0.893,
        0.887,
        0.881,
-       0.878
+       0.878,
+       0.875
       ],
       "SSWI_10J": [
-       -1.943,
        -1.9,
        -1.893,
        -1.914,
@@ -434,10 +433,10 @@
        -1.372,
        -1.356,
        -1.349,
-       -1.335
+       -1.335,
+       -1.302
       ],
       "WG_RACINE": [
-       0.239,
        0.238,
        0.238,
        0.238,
@@ -496,7 +495,8 @@
        0.322,
        0.321,
        0.32,
-       0.32
+       0.32,
+       0.319
       ],
       "WGI_RACINE": [
        0.0,
@@ -529,7 +529,6 @@
        0.0,
        0.0,
        0.0,
-       0.0,
        0.001,
        0.001,
        0.0,
@@ -541,6 +540,7 @@
        0.0,
        0.0,
        0.001,
+       0.0,
        0.0,
        0.0,
        0.0,
@@ -561,7 +561,6 @@
        0.0
       ],
       "PRELIQ": [
-       0.1,
        0.4,
        0.4,
        0.2,
@@ -620,10 +619,10 @@
        0.1,
        0.0,
        0.0,
-       0.9
+       0.9,
+       2.4
       ],
       "PRENEI": [
-       0.0,
        0.0,
        0.0,
        0.0,
@@ -682,10 +681,10 @@
        0.0,
        0.0,
        0.0,
+       0.0,
        0.0
       ],
       "PRELIQ+PRENEI": [
-       0.1,
        0.4,
        0.4,
        0.2,
@@ -744,10 +743,10 @@
        0.1,
        0.0,
        0.0,
-       0.9
+       0.9,
+       2.4
       ],
       "PE": [
-       -1.5,
        -0.2,
        -0.2,
        -0.5,
@@ -806,10 +805,10 @@
        -0.1,
        -0.3,
        -0.3,
-       0.6
+       0.6,
+       2.1
       ],
       "EVAP": [
-       1.6,
        0.6,
        0.6,
        0.7,
@@ -868,10 +867,10 @@
        0.2,
        0.3,
        0.3,
+       0.3,
        0.3
       ],
       "ETP": [
-       1.2,
        0.5,
        0.5,
        0.5,
@@ -930,6 +929,7 @@
        0.3,
        0.4,
        0.3,
+       0.3,
        0.3
       ],
       "DRAINC": [
@@ -957,7 +957,6 @@
        0.2,
        0.2,
        0.2,
-       0.2,
        0.3,
        0.3,
        0.3,
@@ -988,6 +987,7 @@
        0.4,
        0.4,
        0.4,
+       0.5,
        0.5,
        0.5,
        0.5,
@@ -995,7 +995,6 @@
        0.5
       ],
       "RUNC": [
-       0.0,
        0.0,
        0.0,
        0.0,
@@ -1054,10 +1053,10 @@
        0.0,
        0.0,
        0.0,
-       0.1
+       0.1,
+       0.3
       ],
       "T": [
-       10.4,
        6.2,
        5.6,
        5.6,
@@ -1116,10 +1115,10 @@
        5.4,
        6.9,
        6.4,
-       6.3
+       6.3,
+       6.7
       ],
       "TINF_H": [
-       8.8,
        4.0,
        4.8,
        4.7,
@@ -1178,10 +1177,10 @@
        3.1,
        5.7,
        3.4,
-       6.2
+       6.2,
+       5.7
       ],
       "TSUP_H": [
-       16.0,
        8.2,
        6.7,
        7.3,
@@ -1240,10 +1239,10 @@
        7.2,
        9.6,
        9.2,
-       6.5
+       6.5,
+       8.1
       ],
       "HU": [
-       85.0,
        95.4,
        96.4,
        95.0,
@@ -1302,7 +1301,8 @@
        90.8,
        87.6,
        91.6,
-       97.9
+       97.9,
+       94.7
       ]
      }
     },
@@ -1317,43 +1317,43 @@
      "overlap_fraction": 0.0,
      "distance_m": 33.9,
      "latest": {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "values": {
-       "SWI": 0.91,
-       "SSWI_10J": -1.074,
-       "WG_RACINE": 0.323,
+       "SWI": 0.907,
+       "SSWI_10J": -1.052,
+       "WG_RACINE": 0.324,
        "WGI_RACINE": 0.0,
-       "PRELIQ": 1.8,
+       "PRELIQ": 3.1,
        "PRENEI": 0.0,
-       "PRELIQ+PRENEI": 1.8,
-       "PE": 1.6,
-       "EVAP": 0.2,
-       "ETP": 0.2,
+       "PRELIQ+PRENEI": 3.1,
+       "PE": 3.0,
+       "EVAP": 0.1,
+       "ETP": 0.4,
        "DRAINC": 0.5,
-       "RUNC": 0.2,
-       "T": 5.7,
-       "TINF_H": 5.2,
-       "TSUP_H": 6.0,
-       "HU": 98.6
+       "RUNC": 0.4,
+       "T": 6.7,
+       "TINF_H": 5.6,
+       "TSUP_H": 7.8,
+       "HU": 94.7
       }
      },
      "derived": {
-      "anchor_date": "2026-12-26",
+      "anchor_date": "2026-12-27",
       "swi": {
-       "latest": 0.91,
-       "latest_date": "2026-12-26",
-       "d7": 0.882,
-       "d7_date": "2026-12-19",
-       "delta_7d": 0.028,
-       "trend": "rising",
+       "latest": 0.907,
+       "latest_date": "2026-12-27",
+       "d7": 0.89,
+       "d7_date": "2026-12-20",
+       "delta_7d": 0.017,
+       "trend": "stable",
        "stable_threshold": 0.02
       },
       "cumuls_mm": {
        "PRELIQ": {
-        "24h": 1.8,
-        "72h": 2.0,
-        "7d": 15.5,
-        "14d": 38.2
+        "24h": 3.1,
+        "72h": 5.0,
+        "7d": 11.6,
+        "14d": 37.4
        },
        "PRENEI": {
         "24h": 0.0,
@@ -1362,32 +1362,31 @@
         "14d": 0.0
        },
        "PRELIQ+PRENEI": {
-        "24h": 1.8,
-        "72h": 2.0,
-        "7d": 15.5,
-        "14d": 38.2
+        "24h": 3.1,
+        "72h": 5.0,
+        "7d": 11.6,
+        "14d": 37.4
        },
        "EVAP": {
-        "7d": 2.0
+        "7d": 1.5
        },
        "ETP": {
-        "7d": 3.6
+        "7d": 3.1
        },
        "PE": {
-        "7d": 13.3
+        "7d": 10.0
        },
        "DRAINC": {
-        "7d": 3.4
+        "7d": 3.5
        },
        "RUNC": {
-        "7d": 1.9
+        "7d": 1.4
        }
       },
       "missing_days": {}
      },
      "series": {
       "date": [
-       "2026-10-28",
        "2026-10-29",
        "2026-10-30",
        "2026-10-31",
@@ -1446,10 +1445,10 @@
        "2026-12-23",
        "2026-12-24",
        "2026-12-25",
-       "2026-12-26"
+       "2026-12-26",
+       "2026-12-27"
       ],
       "SWI": [
-       0.277,
        0.272,
        0.268,
        0.265,
@@ -1508,10 +1507,10 @@
        0.92,
        0.914,
        0.908,
-       0.91
+       0.91,
+       0.907
       ],
       "SSWI_10J": [
-       -1.824,
        -1.821,
        -1.82,
        -1.836,
@@ -1570,10 +1569,10 @@
        -1.053,
        -1.054,
        -1.067,
-       -1.074
+       -1.074,
+       -1.052
       ],
       "WG_RACINE": [
-       0.24,
        0.24,
        0.239,
        0.239,
@@ -1632,10 +1631,10 @@
        0.325,
        0.325,
        0.324,
-       0.323
+       0.323,
+       0.324
       ],
       "WGI_RACINE": [
-       0.0,
        0.0,
        0.0,
        0.0,
@@ -1694,10 +1693,10 @@
        0.0,
        0.0,
        0.0,
+       0.0,
        0.0
       ],
       "PRELIQ": [
-       0.1,
        0.2,
        0.2,
        0.2,
@@ -1756,10 +1755,10 @@
        0.2,
        0.0,
        0.2,
-       1.8
+       1.7,
+       3.1
       ],
       "PRENEI": [
-       0.0,
        0.0,
        0.0,
        0.0,
@@ -1818,10 +1817,10 @@
        0.0,
        0.0,
        0.0,
+       0.0,
        0.0
       ],
       "PRELIQ+PRENEI": [
-       0.1,
        0.2,
        0.2,
        0.2,
@@ -1880,10 +1879,10 @@
        0.2,
        0.0,
        0.2,
-       1.8
+       1.7,
+       3.1
       ],
       "PE": [
-       -1.5,
        -0.8,
        -0.8,
        -0.7,
@@ -1942,10 +1941,10 @@
        0.1,
        0.0,
        0.1,
-       1.6
+       1.5,
+       3.0
       ],
       "EVAP": [
-       1.6,
        1.0,
        1.0,
        0.9,
@@ -2004,10 +2003,10 @@
        0.1,
        0.0,
        0.1,
-       0.2
+       0.2,
+       0.1
       ],
       "ETP": [
-       1.2,
        0.8,
        0.6,
        0.7,
@@ -2066,7 +2065,8 @@
        0.4,
        0.7,
        0.5,
-       0.2
+       0.2,
+       0.4
       ],
       "DRAINC": [
        0.2,
@@ -2092,7 +2092,6 @@
        0.2,
        0.2,
        0.2,
-       0.2,
        0.3,
        0.3,
        0.3,
@@ -2123,6 +2122,7 @@
        0.4,
        0.4,
        0.4,
+       0.5,
        0.5,
        0.5,
        0.5,
@@ -2131,7 +2131,6 @@
        0.5
       ],
       "RUNC": [
-       0.0,
        0.0,
        0.0,
        0.0,
@@ -2190,10 +2189,10 @@
        0.0,
        0.0,
        0.0,
-       0.2
+       0.2,
+       0.4
       ],
       "T": [
-       10.3,
        7.9,
        6.0,
        6.8,
@@ -2252,10 +2251,10 @@
        5.6,
        7.5,
        6.7,
-       5.7
+       5.7,
+       6.7
       ],
       "TINF_H": [
-       8.1,
        4.8,
        1.1,
        1.0,
@@ -2314,10 +2313,10 @@
        3.8,
        5.9,
        5.0,
-       5.2
+       5.2,
+       5.6
       ],
       "TSUP_H": [
-       15.1,
        14.4,
        12.9,
        13.0,
@@ -2376,10 +2375,10 @@
        6.8,
        9.2,
        9.2,
-       6.0
+       6.0,
+       7.8
       ],
       "HU": [
-       83.5,
        90.0,
        89.5,
        89.2,
@@ -2438,7 +2437,8 @@
        92.6,
        85.0,
        90.3,
-       98.6
+       98.6,
+       94.7
       ]
      }
     }
@@ -2449,8 +2449,8 @@
      "resource_id": "aa3dac55-39e3-4308-b0ed-e03eec59cc6b",
      "transport": "tabular",
      "url": "https://tabular-api.data.gouv.fr/api/resources/aa3dac55-39e3-4308-b0ed-e03eec59cc6b/data/",
-     "source_version": "2026-12-27T08:03:21Z",
-     "retrieved_at": "2026-12-27T17:06:40.621108+00:00",
+     "source_version": "2026-12-28T08:03:22Z",
+     "retrieved_at": "2026-12-28T21:10:02.874230+00:00",
      "cache_hit": false,
      "fallback": [],
      "lines_matched": 120,
@@ -2524,8 +2524,8 @@
     "collection": "clms_swi_europe_1km_daily_v2_cog",
     "discovery": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
     "auth_method": "s3",
-    "s3_preflight": "OK : HEAD s3://eodata/CLMS/bio-geophysical/soil_water_index/swi_europe_1km_daily_v2/2026/12/26/c_gls_SWI1km_202612261200_CEURO_SCATSAR_V2.1.1_cog/c_gls_SWI1km-SWI002_202612261200_CEURO_SCATSAR_V2.1.1.tiff → 2303749 octets",
-    "catalog_latest": "2026-12-26",
+    "s3_preflight": "OK : HEAD s3://eodata/CLMS/bio-geophysical/soil_water_index/swi_global_1km_daily_v3/2026/12/27/c_gls_SWI1km_202612271200_GLOBE_SCATSAR_V3.0.1_cog/c_gls_SWI1km-SWI002_202612271200_GLOBE_SCATSAR_V3.0.1.tiff → 64977160 octets",
+    "catalog_latest": "2026-12-27",
     "days_read": 0,
     "days_from_cache": 0
    }
@@ -2596,8 +2596,8 @@
     "collection": "clms_ssm_europe_1km_daily_v1_cog",
     "discovery": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
     "auth_method": "s3",
-    "s3_preflight": "OK : HEAD s3://eodata/CLMS/bio-geophysical/surface_soil_moisture/ssm_europe_1km_daily_v1/2026/12/26/c_gls_SSM1km_202612260000_CEURO_S1CSAR_V1.2.1_cog/c_gls_SSM1km-SSM_202612260000_CEURO_S1CSAR_V1.2.1.tiff → 5026331 octets",
-    "catalog_latest": "2026-12-26",
+    "s3_preflight": "OK : HEAD s3://eodata/CLMS/bio-geophysical/surface_soil_moisture/ssm_global_1km_daily_v2/2026/12/27/c_gls_SSM1km_202612270000_GLOBE_S1CSAR_V2.0.1_cog/c_gls_SSM1km-SSM_202612270000_GLOBE_S1CSAR_V2.0.1.tiff → 15759820 octets",
+    "catalog_latest": "2026-12-27",
     "days_read": 0,
     "days_from_cache": 0
    }
@@ -2610,15 +2610,15 @@
    "max_age_hours": null,
    "status_reason": "source non exécutée lors de cette mise à jour",
    "messages": [],
-   "carried_over_from": "2026-12-26T16:39:38+00:00"
+   "carried_over_from": "2026-12-27T17:06:38+00:00"
   },
   "rain_precipitation": {
    "status": "FRESH",
-   "source_date": "2026-12-26",
-   "valid_until": "2026-12-27T00:00:00+00:00",
-   "age_hours": 17.1,
+   "source_date": "2026-12-27",
+   "valid_until": "2026-12-28T00:00:00+00:00",
+   "age_hours": 21.2,
    "max_age_hours": 48,
-   "status_reason": "dernière donnée âgée de 17.1 h (≤ 48 h)",
+   "status_reason": "dernière donnée âgée de 21.2 h (≤ 48 h)",
    "messages": [
     "CSV existant lu sans modification. Couverture intrajournalière et coordonnées des pixels non conservées par Rain."
    ],
@@ -2629,15 +2629,14 @@
    "day_convention": "journée 00–24 UTC",
    "in_progress_dates": [],
    "cumuls_mm": {
-    "24h": 0.0,
-    "72h": 0.0,
-    "7d": 12.85,
-    "14d": 26.17
+    "24h": 0.18,
+    "72h": 0.18,
+    "7d": 8.63,
+    "14d": 25.42
    },
    "missing_days": {},
    "series": {
     "date": [
-     "2026-10-28",
      "2026-10-29",
      "2026-10-30",
      "2026-10-31",
@@ -2696,10 +2695,10 @@
      "2026-12-23",
      "2026-12-24",
      "2026-12-25",
-     "2026-12-26"
+     "2026-12-26",
+     "2026-12-27"
     ],
     "mm": [
-     1.2,
      0.0,
      0.0,
      0.0,
@@ -2758,14 +2757,15 @@
      0.0,
      0.0,
      0.0,
-     0.0
+     0.0,
+     0.18
     ],
     "source": [
      "comephore",
      "comephore",
      "comephore",
      "comephore",
-     "comephore",
+     "antilope",
      "antilope",
      "antilope",
      "antilope",
@@ -2829,48 +2829,48 @@
   "precipitation_sim_vs_rain": {
    "method": "Écart relatif symétrique |S−R|/((S+R)/2) : ≤ 25% CONSISTENT, ≤ 50% PARTIAL, sinon DIVERGENT ; BOTH_DRY si les deux ≤ 2 mm ; écart ≤ 1 mm jamais DIVERGENT, ≥ 10 mm jamais CONSISTENT. Global : score pondéré (7 j ×3, 14 j ×2, 30 j ×1 ; CONSISTENT/BOTH_DRY 0, PARTIAL 1, DIVERGENT 2), DIVERGENT dès 1.25, PARTIAL dès 0.5 ; 7 j et 14 j divergents → DIVERGENT ; 7 j et 14 j cohérents → jamais DIVERGENT.",
    "caveat": "SIM : maille 8 km, journées 06–06 UTC ; Rain : pixel 1 km (COMÉPHORE) ou 500 m (LAME_D_EAU), journées 00–24 UTC. Un écart journalier est attendu ; seuls les cumuls pluri-journaliers sont comparés.",
-   "anchor_date": "2026-12-26",
+   "anchor_date": "2026-12-27",
    "windows": {
     "7d": {
      "window": "7d",
-     "sim_mm": 14.3,
-     "rain_mm": 12.9,
-     "difference_mm": 1.4,
-     "absolute_difference_mm": 1.4,
-     "symmetric_relative_difference": 0.103,
-     "ratio": 1.109,
+     "sim_mm": 10.5,
+     "rain_mm": 8.6,
+     "difference_mm": 1.9,
+     "absolute_difference_mm": 1.9,
+     "symmetric_relative_difference": 0.199,
+     "ratio": 1.221,
      "direction": "SIM_HIGHER",
      "classification": "CONSISTENT",
-     "reason": "écart relatif symétrique 10%",
-     "diff_mm": 1.4,
+     "reason": "écart relatif symétrique 20%",
+     "diff_mm": 1.9,
      "flag": "CONSISTENT"
     },
     "14d": {
      "window": "14d",
-     "sim_mm": 37.7,
-     "rain_mm": 26.2,
-     "difference_mm": 11.5,
-     "absolute_difference_mm": 11.5,
-     "symmetric_relative_difference": 0.36,
-     "ratio": 1.439,
+     "sim_mm": 37.8,
+     "rain_mm": 25.4,
+     "difference_mm": 12.4,
+     "absolute_difference_mm": 12.4,
+     "symmetric_relative_difference": 0.392,
+     "ratio": 1.488,
      "direction": "SIM_HIGHER",
      "classification": "PARTIAL",
-     "reason": "écart relatif symétrique 36%",
-     "diff_mm": 11.5,
+     "reason": "écart relatif symétrique 39%",
+     "diff_mm": 12.4,
      "flag": "PARTIAL"
     },
     "30d": {
      "window": "30d",
-     "sim_mm": 71.6,
-     "rain_mm": 48.8,
-     "difference_mm": 22.8,
-     "absolute_difference_mm": 22.8,
-     "symmetric_relative_difference": 0.379,
-     "ratio": 1.467,
+     "sim_mm": 74.0,
+     "rain_mm": 49.0,
+     "difference_mm": 25.0,
+     "absolute_difference_mm": 25.0,
+     "symmetric_relative_difference": 0.407,
+     "ratio": 1.51,
      "direction": "SIM_HIGHER",
      "classification": "PARTIAL",
-     "reason": "écart relatif symétrique 38%",
-     "diff_mm": 22.8,
+     "reason": "écart relatif symétrique 41%",
+     "diff_mm": 25.0,
      "flag": "PARTIAL"
     }
    },
@@ -2893,18 +2893,18 @@
    "evidence": [
     "copernicus_ssm non utilisé comme preuve actuelle (ERROR : erreur lors de la collecte, aucune donnée)",
     "copernicus_swi non utilisé comme preuve actuelle (ERROR : erreur lors de la collecte, aucune donnée)",
-    "SIM SWI = 0.878 au 2026-12-26 (J−7 0.851, Δ +0.027) : hausse sur 7 jours",
-    "SIM SSWI_10J = -1.335 (≤ -1 : plus sec que la normale du modèle)"
+    "SIM SWI = 0.875 au 2026-12-27 (J−7 0.862, Δ +0.013) : stable sur 7 jours",
+    "SIM SSWI_10J = -1.302 (≤ -1 : plus sec que la normale du modèle)"
    ],
    "signals": {
     "sim": {
      "grid": "8360_22090",
-     "date": "2026-12-26",
-     "swi": 0.878,
-     "swi_d7": 0.851,
-     "swi_delta_7d": 0.027,
-     "swi_trend": "rising",
-     "sswi_10j": -1.335
+     "date": "2026-12-27",
+     "swi": 0.875,
+     "swi_d7": 0.862,
+     "swi_delta_7d": 0.013,
+     "swi_trend": "stable",
+     "sswi_10j": -1.302
     }
    },
    "method": "Tendances 7 j propres à chaque source : SSM Δ > 5 pts ; SWI Copernicus par bande Δ > 2 pts (temps courts SWI002, SWI005, SWI010 majoritaires) ; écart temps courts − longs ≥ 10 pts dans le même produit = fond en retard ; SIM : tendance SWI et SSWI_10J ≤ -1. Valeurs Copernicus pondérées par la part de ZP1 de chaque pixel.",
